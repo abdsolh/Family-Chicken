@@ -45,23 +45,28 @@ const oliveItems = [
 ];
 
 let order = JSON.parse(sessionStorage.getItem('familyChickenOrder') || '{}');
-const phone = '70148022';
+let customerDetails = JSON.parse(sessionStorage.getItem('familyChickenDetails') || '{}');
+const phone = '96170148022';
 
 function createItems(containerId, items) {
     const container = document.getElementById(containerId);
     items.forEach(item => {
         const div = document.createElement('div');
         div.className = 'item';
+        const priceAvailable = Number.isFinite(item.priceKilo) && item.priceKilo > 0;
         div.innerHTML = `
             <img src="${item.img}" alt="${item.name}">
             <div class="info">
                 <div>${item.name}</div>
-                <div class="price">سعر الكيلو: ${item.priceKilo.toLocaleString()}</div>
-                <label>الكمية بالكيلو:</label>
-                <input type="number" min="0" placeholder="الكمية بالكيلو" id="qty-${item.name}">
-                <label>المبلغ المراد صرفه:</label>
-                <input type="number" min="0" placeholder="المبلغ بالليرة" id="amt-${item.name}">
-                <button onclick="orderSingleItem('${item.name}', ${item.priceKilo})">📲 اطلب بواسطة الواتس اب</button>
+                ${priceAvailable
+                    ? `<div class="price">سعر الكيلو: ${formatMoney(item.priceKilo)}</div>
+                       <label>الكمية بالكيلو:</label>
+                       <input type="number" min="0" step="0.001" placeholder="الكمية بالكيلو" id="qty-${item.name}">
+                       <label>المبلغ المراد صرفه:</label>
+                       <input type="number" min="0" step="1" placeholder="المبلغ بالليرة" id="amt-${item.name}">
+                       <button onclick="addToInvoice('${item.name}', ${item.priceKilo})">إضافة إلى الفاتورة</button>`
+                    : `<div class="price">السعر غير متوفر، لا يمكن إضافته للطلب</div>
+                       <button disabled>السعر غير متوفر</button>`}
             </div>
         `;
         container.appendChild(div);
@@ -72,33 +77,46 @@ function saveOrder() {
     sessionStorage.setItem('familyChickenOrder', JSON.stringify(order));
 }
 
-function orderSingleItem(name, priceKilo) {
+function formatQuantity(quantity) {
+    return Number(quantity.toFixed(3)).toLocaleString('ar-LB', {maximumFractionDigits:3});
+}
+
+function formatMoney(amount) {
+    return `${Math.round(amount).toLocaleString('ar-LB')} ليرة`;
+}
+
+function addToInvoice(name, priceKilo) {
     const qtyInput = document.getElementById(`qty-${name}`).value;
     const amtInput = document.getElementById(`amt-${name}`).value;
     let qty = 0;
 
-    if (qtyInput) qty = parseFloat(qtyInput);
-    else if (amtInput) qty = parseFloat((amtInput / priceKilo).toFixed(2));
-    else {
-        alert('أدخل كمية أو مبلغ');
+    if (!qtyInput && !amtInput) {
+        alert('أدخل الكمية بالكيلو أو المبلغ المراد صرفه');
         return;
     }
 
-    const nameCustomer = document.getElementById('customerName').value.trim();
-    const pickupTime = document.getElementById('pickupTime').value;
-    if (!nameCustomer || !pickupTime) {
-        alert('أدخل اسم الزبون وموعد الاستلام');
+    if (qtyInput) {
+        qty = parseFloat(qtyInput);
+        if (!Number.isFinite(qty) || qty <= 0) {
+            alert('أدخل كمية صحيحة أكبر من صفر');
+            return;
+        }
+    } else {
+        const amount = parseFloat(amtInput);
+        if (!Number.isFinite(amount) || amount <= 0) {
+            alert('أدخل مبلغاً صحيحاً أكبر من صفر');
+            return;
+        }
+        qty = amount / priceKilo;
+    }
+
+    if (!Number.isFinite(qty) || qty <= 0) {
+        alert('تعذر حساب الكمية');
         return;
     }
 
     order[name] = {priceKilo, qty};
     saveOrder();
-
-    const subTotal = (priceKilo * qty).toLocaleString();
-    let text = `🧾 طلب جديد:%0Aالزبون: ${nameCustomer}%0Aموعد الاستلام: ${pickupTime}%0A----------------%0A`;
-    text += `${name} × ${qty} كيلو = ${subTotal}%0A----------------%0A💰 المجموع: ${subTotal}`;
-
-    window.open(`https://wa.me/${phone}?text=${text}`, '_blank');
     updateInvoice();
 }
 
@@ -106,12 +124,27 @@ function updateInvoice() {
     let total = 0;
     let html = '';
     for (const item in order) {
-        const sub = order[item].priceKilo * order[item].qty;
+        const sub = Math.round(order[item].priceKilo * order[item].qty);
         total += sub;
-        html += `${item} × ${order[item].qty} كيلو = ${sub.toLocaleString()}<br>`;
+        html += `<div class="invoice-row">
+                    <span>${item} × ${formatQuantity(order[item].qty)} كيلو = ${formatMoney(sub)}</span>
+                    <button type="button" class="remove-item" onclick="removeFromInvoice('${item}')">حذف</button>
+                 </div>`;
     }
     document.getElementById('list').innerHTML = html || 'لا يوجد طلب';
-    document.getElementById('total').innerText = total.toLocaleString();
+    document.getElementById('total').innerText = formatMoney(total);
+}
+
+function removeFromInvoice(name) {
+    delete order[name];
+    saveOrder();
+    updateInvoice();
+}
+
+function clearCart() {
+    order = {};
+    saveOrder();
+    updateInvoice();
 }
 
 function sendWhatsApp() {
@@ -126,13 +159,33 @@ function sendWhatsApp() {
         return;
     }
 
-    let text = `🧾 طلب جديد:%0Aالزبون: ${name}%0Aموعد الاستلام: ${time}%0A----------------%0A`;
+    let text = `🧾 طلب جديد\nالزبون: ${name}\nموعد الاستلام: ${time}\n----------------`;
     let totalAll = 0;
     for (const item in order) {
-        const sub = order[item].priceKilo * order[item].qty;
+        const sub = Math.round(order[item].priceKilo * order[item].qty);
         totalAll += sub;
-        text += `${item} × ${order[item].qty} كيلو = ${sub.toLocaleString()}%0A`;
+        text += `\n${item} × ${formatQuantity(order[item].qty)} كيلو = ${sub.toLocaleString('ar-LB')} ليرة`;
     }
-    text += `----------------%0A💰 المجموع: ${totalAll.toLocaleString()}`;
-    window.open(`https://wa.me/${phone}?text=${text}`, '_blank');
+    text += `\n----------------\n💰 المجموع: ${totalAll.toLocaleString('ar-LB')} ليرة`;
+    window.open(`https://wa.me/${phone}?text=${encodeURIComponent(text)}`, '_blank');
 }
+
+document.addEventListener('DOMContentLoaded', () => {
+    const nameInput = document.getElementById('customerName');
+    const timeInput = document.getElementById('pickupTime');
+    if (nameInput) {
+        nameInput.value = customerDetails.name || '';
+        nameInput.addEventListener('input', () => {
+            customerDetails.name = nameInput.value;
+            sessionStorage.setItem('familyChickenDetails', JSON.stringify(customerDetails));
+        });
+    }
+    if (timeInput) {
+        timeInput.value = customerDetails.time || '';
+        timeInput.addEventListener('input', () => {
+            customerDetails.time = timeInput.value;
+            sessionStorage.setItem('familyChickenDetails', JSON.stringify(customerDetails));
+        });
+    }
+    updateInvoice();
+});
