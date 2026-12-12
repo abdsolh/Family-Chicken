@@ -11,7 +11,7 @@ const chickenItems = [
     {name:'رقاب', priceKilo:50000, img:'images/neck.jpg'},
     {name:'قوانص', priceKilo:50000, img:'images/gwans.jpg'},
     {name:'قوانص منضف', priceKilo:100000, img:'images/gwans_clean.jpg'},
-    {name:'متبلات أكسترا', priceKilo:0, img:'images/mutbal_extra.jpg'},
+    {name:'متبلات أكسترا', priceKilo:700000, img:'images/mutbal_extra.jpg'},
     {name:'كرسبي', priceKilo:680000, img:'images/crispy.jpg'},
     {name:'اسكالوب', priceKilo:680000, img:'images/escalope.jpg'},
     {name:'طاووق', priceKilo:650000, img:'images/tawook.jpg'},
