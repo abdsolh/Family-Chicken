@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<title>فروج العائلة - قسم الفروج</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<h1>🍗 قسم الفروج</h1>
+<nav class="department-nav" aria-label="أقسام المتجر">
+    <a href="index.html">الصفحة الرئيسية</a>
+    <a class="active" href="chicken.html">قسم الفروج</a>
+    <a href="dairy.html">قسم الأجبان والألبان</a>
+    <a href="olive.html">قسم الزيتون</a>
+</nav>
+<div id="chicken-container"></div>
+<div id="invoice">
+    <h2>🧾 بيانات الطلب</h2>
+    <label>اسم الزبون:</label>
+    <input type="text" id="customerName" placeholder="أدخل الاسم">
+    <label>موعد الاستلام:</label>
+    <input type="time" id="pickupTime">
+    <h3>📋 الفاتورة</h3>
+    <div id="list">لا يوجد طلب</div>
+    <hr>
+    <strong>المجموع: <span id="total">0</span></strong>
+</div>
+<button onclick="sendWhatsApp()">📲 إرسال الفاتورة الكاملة عبر واتساب</button>
+<script src="department.js"></script>
+<script>createItems('chicken-container', chickenItems); updateInvoice();</script>
+</body>
+</html>
