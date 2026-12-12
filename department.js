@@ -1,47 +1,47 @@
 const chickenItems = [
-    {name:'فخاد', priceKilo:160000, img:'images/thigh.jpg'},
-    {name:'جوانح', priceKilo:175000, img:'images/wings.jpg'},
-    {name:'مسحب', priceKilo:620000, img:'images/masahab.jpg'},
-    {name:'سفاين', priceKilo:550000, img:'images/sfain.jpg'},
-    {name:'دبوس', priceKilo:270000, img:'images/dabbos.jpg'},
-    {name:'وراك', priceKilo:150000, img:'images/warak.jpg'},
-    {name:'فروج كامل', priceKilo:290000, img:'images/farouj.jpg'},
-    {name:'سودة', priceKilo:270000, img:'images/soda.jpg'},
-    {name:'رقاب سناسل 10 كيلو', priceKilo:100000, img:'images/neck_chain.jpg'},
-    {name:'رقاب', priceKilo:50000, img:'images/neck.jpg'},
-    {name:'قوانص', priceKilo:50000, img:'images/gwans.jpg'},
-    {name:'قوانص منضف', priceKilo:100000, img:'images/gwans_clean.jpg'},
-    {name:'متبلات أكسترا', priceKilo:700000, img:'images/mutbal_extra.jpg'},
-    {name:'كرسبي', priceKilo:680000, img:'images/crispy.jpg'},
-    {name:'اسكالوب', priceKilo:680000, img:'images/escalope.jpg'},
-    {name:'طاووق', priceKilo:650000, img:'images/tawook.jpg'},
-    {name:'طاووق ابيض', priceKilo:650000, img:'images/tawook_white.jpg'},
-    {name:'فاهيتا', priceKilo:650000, img:'images/fajita.jpg'},
-    {name:'شاورما', priceKilo:650000, img:'images/shawarma.jpg'},
-    {name:'فخاد متبلي', priceKilo:180000, img:'images/thigh_spicy.jpg'},
-    {name:'جوانح متبلي', priceKilo:210000, img:'images/wings_spicy.jpg'},
-    {name:'دبوس متبلي', priceKilo:300000, img:'images/dabbos_spicy.jpg'}
+    {name:'فخاد', priceKilo:160000, img:'images/items/chicken-01.svg'},
+    {name:'جوانح', priceKilo:175000, img:'images/items/chicken-02.svg'},
+    {name:'مسحب', priceKilo:620000, img:'images/items/chicken-03.svg'},
+    {name:'سفاين', priceKilo:550000, img:'images/items/chicken-04.svg'},
+    {name:'دبوس', priceKilo:270000, img:'images/items/chicken-05.svg'},
+    {name:'وراك', priceKilo:150000, img:'images/items/chicken-06.svg'},
+    {name:'فروج كامل', priceKilo:290000, img:'images/items/chicken-07.svg'},
+    {name:'سودة', priceKilo:270000, img:'images/items/chicken-08.svg'},
+    {name:'رقاب سناسل 10 كيلو', priceKilo:100000, img:'images/items/chicken-09.svg'},
+    {name:'رقاب', priceKilo:50000, img:'images/items/chicken-10.svg'},
+    {name:'قوانص', priceKilo:50000, img:'images/items/chicken-11.svg'},
+    {name:'قوانص منضف', priceKilo:100000, img:'images/items/chicken-12.svg'},
+    {name:'متبلات أكسترا', priceKilo:700000, img:'images/items/chicken-13.svg'},
+    {name:'كرسبي', priceKilo:680000, img:'images/items/chicken-14.svg'},
+    {name:'اسكالوب', priceKilo:680000, img:'images/items/chicken-15.svg'},
+    {name:'طاووق', priceKilo:650000, img:'images/items/chicken-16.svg'},
+    {name:'طاووق ابيض', priceKilo:650000, img:'images/items/chicken-17.svg'},
+    {name:'فاهيتا', priceKilo:650000, img:'images/items/chicken-18.svg'},
+    {name:'شاورما', priceKilo:650000, img:'images/items/chicken-19.svg'},
+    {name:'فخاد متبلي', priceKilo:180000, img:'images/items/chicken-20.svg'},
+    {name:'جوانح متبلي', priceKilo:210000, img:'images/items/chicken-21.svg'},
+    {name:'دبوس متبلي', priceKilo:300000, img:'images/items/chicken-22.svg'}
 ];
 
 const dairyItems = [
-    {name:'جبنة صفراء', priceKilo:100000, img:'images/cheese_yellow.jpg'},
-    {name:'جبنة بيضا', priceKilo:100000, img:'images/cheese_white.jpg'},
-    {name:'جبنة فيتا', priceKilo:120000, img:'images/feta.jpg'},
-    {name:'دوبل كريم', priceKilo:150000, img:'images/double_cream.jpg'},
-    {name:'مشللة', priceKilo:130000, img:'images/mashalla.jpg'},
-    {name:'حلوم', priceKilo:140000, img:'images/haloumi.jpg'},
-    {name:'عكاوي بلدي', priceKilo:160000, img:'images/akkawi_local.jpg'},
-    {name:'عكاوي تشيكي', priceKilo:170000, img:'images/akkawi_czech.jpg'},
-    {name:'لبن', priceKilo:50000, img:'images/laban.jpg'},
-    {name:'لبنة', priceKilo:80000, img:'images/labneh.jpg'}
+    {name:'جبنة صفراء', priceKilo:100000, img:'images/items/dairy-01.svg'},
+    {name:'جبنة بيضا', priceKilo:100000, img:'images/items/dairy-02.svg'},
+    {name:'جبنة فيتا', priceKilo:120000, img:'images/items/dairy-03.svg'},
+    {name:'دوبل كريم', priceKilo:150000, img:'images/items/dairy-04.svg'},
+    {name:'مشللة', priceKilo:130000, img:'images/items/dairy-05.svg'},
+    {name:'حلوم', priceKilo:140000, img:'images/items/dairy-06.svg'},
+    {name:'عكاوي بلدي', priceKilo:160000, img:'images/items/dairy-07.svg'},
+    {name:'عكاوي تشيكي', priceKilo:170000, img:'images/items/dairy-08.svg'},
+    {name:'لبن', priceKilo:50000, img:'images/items/dairy-09.svg'},
+    {name:'لبنة', priceKilo:80000, img:'images/items/dairy-10.svg'}
 ];
 
 const oliveItems = [
-    {name:'زيتون أسود', priceKilo:90000, img:'images/olive_black.jpg'},
-    {name:'زيتون أخضر', priceKilo:90000, img:'images/olive_green.jpg'},
-    {name:'زيتون أسود مقطع', priceKilo:95000, img:'images/olive_black_chopped.jpg'},
-    {name:'زيتون محشي', priceKilo:120000, img:'images/olive_stuffed.jpg'},
-    {name:'زيتون مشوي', priceKilo:130000, img:'images/olive_roasted.jpg'}
+    {name:'زيتون أسود', priceKilo:90000, img:'images/items/olive-01.svg'},
+    {name:'زيتون أخضر', priceKilo:90000, img:'images/items/olive-02.svg'},
+    {name:'زيتون أسود مقطع', priceKilo:95000, img:'images/items/olive-03.svg'},
+    {name:'زيتون محشي', priceKilo:120000, img:'images/items/olive-04.svg'},
+    {name:'زيتون مشوي', priceKilo:130000, img:'images/items/olive-05.svg'}
 ];
 
 let order = JSON.parse(sessionStorage.getItem('familyChickenOrder') || '{}');

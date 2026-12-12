@@ -6,6 +6,13 @@ body {
 }
 h1,h2 { text-align:center; margin-bottom:10px; }
 
+.brand-logo {
+    display:block;
+    width:min(420px, 90%);
+    max-height:137px;
+    margin:4px auto 10px;
+}
+
 .section-title {
     background:#49b3fa;
     color:white;
